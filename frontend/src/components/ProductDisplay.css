@@ -1,0 +1,188 @@
+.product-display {
+  height: 100%;
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.product-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 15px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.product-info {
+  margin-bottom: 25px;
+}
+
+.info-field {
+  display: flex;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.info-field label {
+  font-weight: 600;
+  color: #555;
+  min-width: 120px;
+  margin-right: 10px;
+}
+
+.info-field span {
+  color: #333;
+  word-break: break-all;
+}
+
+.product-id {
+  font-family: monospace;
+  background-color: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.image-url {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.extraction-results h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.25rem;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 8px;
+}
+
+.processing-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.processing-indicator .spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ffc107;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #f5c6cb;
+}
+
+.error-message h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.error-data {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #ffeaa7;
+}
+
+.error-data h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.error-data details {
+  margin-top: 10px;
+}
+
+.error-data pre {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.extracted-data {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.data-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.data-field label {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.data-field span {
+  color: #333;
+  font-size: 1rem;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+}
+
+.data-field.description p {
+  margin: 0;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+  line-height: 1.5;
+}
+
+.additional-specs {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+  padding: 12px;
+}
+
+.spec-item {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.spec-item:last-child {
+  margin-bottom: 0;
+}
+
+.spec-item strong {
+  color: #555;
+}

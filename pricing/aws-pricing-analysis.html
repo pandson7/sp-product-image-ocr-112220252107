@@ -1,0 +1,277 @@
+<h1 id="aws-pricing-analysis-product-image-ocr-processing-system">AWS
+Pricing Analysis: Product Image OCR Processing System</h1>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This document provides a detailed cost analysis for the product image
+OCR processing system using AWS services. The system leverages Amazon
+Bedrock with Claude 3.5 Haiku for OCR processing, AWS Lambda for
+serverless compute, S3 for storage, DynamoDB for data persistence, and
+API Gateway for REST endpoints.</p>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>The system consists of: - <strong>Frontend</strong>: React
+application (local development, no AWS hosting costs) - <strong>API
+Layer</strong>: Amazon API Gateway with Lambda functions -
+<strong>Processing Layer</strong>: AWS Lambda functions with Amazon
+Bedrock Claude 3.5 Haiku - <strong>Storage Layer</strong>: Amazon S3 for
+images, DynamoDB for extracted data - <strong>Region</strong>: US East
+(N. Virginia) - us-east-1</p>
+<h2 id="service-by-service-pricing-analysis">Service-by-Service Pricing
+Analysis</h2>
+<h3 id="amazon-bedrock-foundation-models-claude-3.5-haiku">1. Amazon
+Bedrock Foundation Models (Claude 3.5 Haiku)</h3>
+<p><strong>Selected Model</strong>: Claude 3.5 Haiku - Most
+cost-effective for OCR processing - <strong>Input Tokens</strong>: $0.25
+per million tokens - <strong>Output Tokens</strong>: $1.25 per million
+tokens</p>
+<p><strong>Usage Assumptions</strong>: - Average image generates ~1,000
+input tokens (image + prompt) - Average OCR response generates ~500
+output tokens (JSON product data) - Processing 1,000 images per
+month</p>
+<p><strong>Monthly Cost Calculation</strong>: - Input cost: (1,000
+images × 1,000 tokens) ÷ 1,000,000 × $0.25 = $0.25 - Output cost: (1,000
+images × 500 tokens) ÷ 1,000,000 × $1.25 = $0.625 - <strong>Total
+Bedrock Cost</strong>: $0.875/month</p>
+<h3 id="aws-lambda">2. AWS Lambda</h3>
+<p><strong>Pricing Structure</strong>: - <strong>Requests</strong>:
+$0.20 per million requests - <strong>Compute</strong>: $0.0000166667 per
+GB-second (first 6B GB-seconds)</p>
+<p><strong>Lambda Functions</strong>: 1.
+<strong>upload-handler</strong>: Generates pre-signed S3 URLs 2.
+<strong>ocr-processor</strong>: Processes images with Bedrock 3.
+<strong>data-retriever</strong>: Fetches data from DynamoDB 4.
+<strong>status-checker</strong>: Returns processing status</p>
+<p><strong>Usage Assumptions</strong>: - 1,000 image uploads per month -
+2,000 API calls for data retrieval and status checks - Average execution
+time: 2 seconds per function - Memory allocation: 512 MB (0.5 GB)</p>
+<p><strong>Monthly Cost Calculation</strong>: - Total requests: 3,000
+(1,000 uploads + 2,000 API calls) - Request cost: 3,000 ÷ 1,000,000 ×
+$0.20 = $0.0006 - Compute time: 3,000 requests × 2 seconds × 0.5 GB =
+3,000 GB-seconds - Compute cost: 3,000 × $0.0000166667 = $0.05 -
+<strong>Total Lambda Cost</strong>: $0.0506/month</p>
+<h3 id="amazon-s3">3. Amazon S3</h3>
+<p><strong>Pricing Structure</strong>: - <strong>Storage</strong>:
+$0.023 per GB-month (first 50 TB) - <strong>PUT Requests</strong>:
+$0.005 per 1,000 requests - <strong>GET Requests</strong>: $0.0004 per
+1,000 requests</p>
+<p><strong>Usage Assumptions</strong>: - Average image size: 2 MB -
+1,000 images uploaded per month - 2,000 GET requests for image retrieval
+- Total storage: 2 GB per month (cumulative)</p>
+<p><strong>Monthly Cost Calculation</strong>: - Storage cost: 2 GB ×
+$0.023 = $0.046 - PUT requests: 1,000 ÷ 1,000 × $0.005 = $0.005 - GET
+requests: 2,000 ÷ 1,000 × $0.0004 = $0.0008 - <strong>Total S3
+Cost</strong>: $0.0518/month</p>
+<h3 id="amazon-dynamodb">4. Amazon DynamoDB</h3>
+<p><strong>Pricing Structure</strong>: - <strong>Storage</strong>: First
+25 GB free, then $0.25 per GB-month - <strong>Read Request
+Units</strong>: $0.125 per million RRUs - <strong>Write Request
+Units</strong>: $0.625 per million WRUs</p>
+<p><strong>Usage Assumptions</strong>: - 1,000 write operations per
+month (storing OCR results) - 2,000 read operations per month
+(retrieving product data) - Average item size: 2 KB - Total storage: 2
+MB per month (well within free tier)</p>
+<p><strong>Monthly Cost Calculation</strong>: - Storage cost: $0 (within
+25 GB free tier) - Write cost: 1,000 ÷ 1,000,000 × $0.625 = $0.000625 -
+Read cost: 2,000 ÷ 1,000,000 × $0.125 = $0.00025 - <strong>Total
+DynamoDB Cost</strong>: $0.000875/month</p>
+<h3 id="amazon-api-gateway">5. Amazon API Gateway</h3>
+<p><strong>Pricing Structure</strong>: - <strong>REST API
+Requests</strong>: $3.50 per million requests (first 333 million)</p>
+<p><strong>Usage Assumptions</strong>: - 3,000 API requests per month
+(uploads, retrievals, status checks)</p>
+<p><strong>Monthly Cost Calculation</strong>: - Request cost: 3,000 ÷
+1,000,000 × $3.50 = $0.0105 - <strong>Total API Gateway Cost</strong>:
+$0.0105/month</p>
+<h2 id="total-monthly-cost-summary">Total Monthly Cost Summary</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Monthly Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amazon Bedrock (Claude 3.5 Haiku)</td>
+<td>$0.875</td>
+</tr>
+<tr class="even">
+<td>AWS Lambda</td>
+<td>$0.051</td>
+</tr>
+<tr class="odd">
+<td>Amazon S3</td>
+<td>$0.052</td>
+</tr>
+<tr class="even">
+<td>Amazon DynamoDB</td>
+<td>$0.001</td>
+</tr>
+<tr class="odd">
+<td>Amazon API Gateway</td>
+<td>$0.011</td>
+</tr>
+<tr class="even">
+<td><strong>TOTAL</strong></td>
+<td><strong>$0.99/month</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="usage-scenarios">Usage Scenarios</h2>
+<h3 id="low-usage-100-imagesmonth">Low Usage (100 images/month)</h3>
+<ul>
+<li>Bedrock: $0.0875</li>
+<li>Lambda: $0.0051</li>
+<li>S3: $0.0052</li>
+<li>DynamoDB: $0.0001</li>
+<li>API Gateway: $0.0011</li>
+<li><strong>Total</strong>: $0.099/month</li>
+</ul>
+<h3 id="medium-usage-1000-imagesmonth">Medium Usage (1,000
+images/month)</h3>
+<ul>
+<li><strong>Total</strong>: $0.99/month (as calculated above)</li>
+</ul>
+<h3 id="high-usage-10000-imagesmonth">High Usage (10,000
+images/month)</h3>
+<ul>
+<li>Bedrock: $8.75</li>
+<li>Lambda: $0.51</li>
+<li>S3: $0.52</li>
+<li>DynamoDB: $0.01</li>
+<li>API Gateway: $0.11</li>
+<li><strong>Total</strong>: $9.90/month</li>
+</ul>
+<h2 id="cost-optimization-recommendations">Cost Optimization
+Recommendations</h2>
+<h3 id="immediate-optimizations">Immediate Optimizations</h3>
+<ol type="1">
+<li><strong>Use Claude 3.5 Haiku</strong>: Most cost-effective model for
+OCR tasks</li>
+<li><strong>Optimize Lambda Memory</strong>: Right-size memory
+allocation based on actual usage</li>
+<li><strong>Implement S3 Lifecycle Policies</strong>: Move older images
+to cheaper storage classes</li>
+<li><strong>Cache Frequent Queries</strong>: Reduce DynamoDB read
+requests</li>
+</ol>
+<h3 id="long-term-optimizations">Long-term Optimizations</h3>
+<ol type="1">
+<li><strong>Reserved Capacity</strong>: Consider DynamoDB reserved
+capacity for predictable workloads</li>
+<li><strong>Batch Processing</strong>: Process multiple images in single
+Lambda invocation</li>
+<li><strong>Image Compression</strong>: Reduce image sizes before
+processing to lower token usage</li>
+<li><strong>Prompt Optimization</strong>: Minimize input tokens through
+efficient prompt engineering</li>
+</ol>
+<h2 id="free-tier-benefits">Free Tier Benefits</h2>
+<h3 id="first-12-months-new-aws-account">First 12 Months (New AWS
+Account)</h3>
+<ul>
+<li><strong>Lambda</strong>: 1M requests/month + 400,000
+GB-seconds/month free</li>
+<li><strong>S3</strong>: 5 GB storage + 20,000 GET + 2,000 PUT
+requests/month free</li>
+<li><strong>DynamoDB</strong>: 25 GB storage + 25 RCU + 25 WCU free
+(always free)</li>
+<li><strong>API Gateway</strong>: 1M API calls/month free</li>
+</ul>
+<p><strong>Estimated Free Tier Savings</strong>: ~$0.11/month for the
+first year</p>
+<h2 id="cost-per-image-processing">Cost Per Image Processing</h2>
+<p>Based on 1,000 images/month scenario: - <strong>Cost per
+image</strong>: $0.00099 - <strong>Cost per 1,000 images</strong>:
+$0.99</p>
+<h2 id="alternative-model-comparison">Alternative Model Comparison</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 30%" />
+<col style="width: 31%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Input Cost (per 1M tokens)</th>
+<th>Output Cost (per 1M tokens)</th>
+<th>Monthly Cost (1,000 images)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude 3.5 Haiku</td>
+<td>$0.25</td>
+<td>$1.25</td>
+<td>$0.875</td>
+</tr>
+<tr class="even">
+<td>Claude 3 Haiku</td>
+<td>$0.25</td>
+<td>$1.25</td>
+<td>$0.875</td>
+</tr>
+<tr class="odd">
+<td>Claude 3.5 Sonnet</td>
+<td>$3.00</td>
+<td>$15.00</td>
+<td>$10.50</td>
+</tr>
+<tr class="even">
+<td>Claude 3 Sonnet</td>
+<td>$3.00</td>
+<td>$15.00</td>
+<td>$10.50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation</strong>: Claude 3.5 Haiku provides the best
+cost-performance ratio for OCR tasks.</p>
+<h2 id="monitoring-and-alerting">Monitoring and Alerting</h2>
+<h3 id="recommended-cloudwatch-alarms">Recommended CloudWatch
+Alarms</h3>
+<ol type="1">
+<li><strong>Monthly Bedrock Costs</strong> &gt; $10</li>
+<li><strong>Lambda Invocation Errors</strong> &gt; 5%</li>
+<li><strong>DynamoDB Throttling</strong> &gt; 0</li>
+<li><strong>S3 Storage Growth</strong> &gt; 10 GB/month</li>
+</ol>
+<h3 id="cost-tracking">Cost Tracking</h3>
+<ul>
+<li>Enable AWS Cost Explorer</li>
+<li>Set up billing alerts at $5, $10, and $20 thresholds</li>
+<li>Monitor per-service costs weekly</li>
+</ul>
+<h2 id="assumptions-and-exclusions">Assumptions and Exclusions</h2>
+<h3 id="assumptions">Assumptions</h3>
+<ul>
+<li>Processing 1,000 images per month (medium usage)</li>
+<li>Average image size: 2 MB</li>
+<li>Average processing time: 2 seconds per Lambda function</li>
+<li>Standard ON DEMAND pricing model</li>
+<li>No data transfer costs between services in same region</li>
+<li>No caching or optimization applied initially</li>
+</ul>
+<h3 id="exclusions">Exclusions</h3>
+<ul>
+<li>Data transfer costs to/from internet</li>
+<li>CloudWatch Logs storage costs</li>
+<li>Development and testing costs</li>
+<li>Custom domain and SSL certificate costs</li>
+<li>Backup and disaster recovery costs</li>
+<li>Support plan costs</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>The product image OCR processing system is highly cost-effective,
+with an estimated monthly cost of <strong>$0.99 for processing 1,000
+images</strong>. The majority of costs (88%) come from Amazon Bedrock’s
+Claude 3.5 Haiku model, which provides excellent OCR capabilities at a
+competitive price point.</p>
+<p>The system scales linearly with usage, making it suitable for both
+small-scale testing and production workloads. With proper optimization
+and the AWS Free Tier, initial development and testing costs can be
+minimized significantly.</p>
+<hr />
+<p><em>Analysis Date: November 22, 2025</em><br />
+<em>Region: US East (N. Virginia)</em><br />
+<em>Pricing Model: ON DEMAND</em></p>
